@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Posts</title>
+</head>
+<body>
+  <h1>All Posts</h1>
+  <a href="/posts/new">Create New Post</a>
+  <ul>
+    <% if (posts.length === 0) { %>
+      <li>No posts yet</li>
+    <% } else { %>
+      <% posts.forEach(post => { %>
+        <li>
+          <strong><%= post.title %></strong> by <%= post.author || 'Unknown' %><br>
+          <%= post.description %><br>
+          <a href="/posts/<%= post.id %>/edit">Edit</a>
+          <form action="/posts/<%= post.id %>/delete" method="POST" style="display:inline;">
+            <button type="submit">Delete</button>
+          </form>
+        </li>
+      <% }) %>
+    <% } %>
+  </ul>
+</body>
+</html>

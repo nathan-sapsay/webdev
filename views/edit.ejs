@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Edit Post</title>
+</head>
+<body>
+  <h1>Edit Post</h1>
+  <form action="/posts/<%= post.id %>" method="POST">
+    <label>Title:</label>
+    <input type="text" name="title" value="<%= post.title %>" required>
+    <br><br>
+
+    <label>Description:</label>
+    <textarea name="description"><%= post.description %></textarea>
+    <br><br>
+
+    <label>Author:</label>
+    <input type="text" name="author" value="<%= post.author %>">
+    <br><br>
+
+    <button type="submit">Update Post</button>
+  </form>
+  <br>
+  <a href="/posts">Back to Posts</a>
+</body>
+</html>
